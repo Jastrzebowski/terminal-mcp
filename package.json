@@ -1,0 +1,32 @@
+{
+  "name": "terminal-mcp",
+  "version": "0.1.0",
+  "description": "MCP server providing Claude desktop app access to macOS Terminal",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "dev": "tsc && node dist/index.js",
+    "package": "npm run build && npm run package:prepare && zip -r terminal-mcp.mcpb manifest.json icon.png README dist/ node_modules/",
+    "package:prepare": "npm prune --production",
+    "package:restore": "npm install",
+    "clean": "rm -rf dist/ terminal-mcp.mcpb"
+  },
+  "keywords": [
+    "terminal",
+    "applescript",
+    "automation",
+    "mcp",
+    "macos"
+  ],
+  "author": "kjastrzebowski",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.2"
+  }
+}
