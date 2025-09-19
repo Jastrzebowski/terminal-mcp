@@ -1,0 +1,55 @@
+{
+  "dxt_version": "0.1",
+  "name": "terminal-mcp",
+  "display_name": "Terminal MCP",
+  "version": "0.1.0",
+  "description": "Control Terminal MCP",
+  "long_description": "This extension allows Claude to interact with Terminal MCP, enabling tab management, navigation, page content reading, and browser automation. It uses Terminal's AppleScript API to control the browser programmatically.\n\nThis extension is not affiliated with or endorsed by kjastrzebowski.",
+  "author": {
+    "name": "Jastrzebowski",
+    "url": "https://github.com/Jastrzebowski"
+  },
+  "homepage": "https://github.com/Jastrzebowski/terminal-mcp",
+  "documentation": "https://github.com/Jastrzebowski/terminal-mcp/documentation",
+  "support": "https://github.com/Jastrzebowski/terminal-mcp/issues",
+  "icon": "icon.png",
+  "tools": [
+    {
+      "name": "start_terminal",
+      "description": "Open a new Terminal window"
+    },
+    {
+      "name": "execute_command",
+      "description": "Run command and return output"
+    },
+    {
+      "name": "create_session",
+      "description": "Start new Terminal tab/session"
+    },
+    {
+      "name": "get_session_output",
+      "description": "Get contents from specific tab"
+    },
+    {
+      "name": "list_sessions",
+      "description": "Show all active Terminal sessions"
+    }
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"]
+    }
+  },
+  "keywords": ["terminal", "automation", "mcp", "macos"],
+  "license": "MIT",
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin"],
+    "runtimes": {
+      "node": ">=16.0.0"
+    }
+  }
+}
